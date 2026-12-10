@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>產生宣導模式老師通行碼</title>
+<style>body{font:17px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#0f172a}input,button{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid #cbd5e1}button{background:#065f46;color:#fff;border-color:#065f46;cursor:pointer}pre{background:#f1f5f9;padding:12px;border-radius:10px;white-space:pre-wrap;word-break:break-all}</style></head>
+<body>
+<h1>產生宣導模式老師通行碼</h1>
+<p>輸入新的通行碼（建議 8 個字以上的英文小寫加數字），按「產生」，再把下面的兩行貼到 <b>config.js</b> 的 <code>teacherGate</code> 裡面，取代原本的 salt 和 hash。通行碼本身不會存在任何地方，請自己記好。</p>
+<p><input id="c" placeholder="新的通行碼" autocomplete="off"> <button id="go" type="button">產生</button></p>
+<pre id="out">（這裡會出現要貼上的內容）</pre>
+<script>
+document.getElementById('go').addEventListener('click', async function () {
+  var code = (document.getElementById('c').value || '').trim().toLowerCase(), out = document.getElementById('out');
+  if (code.length < 6) { out.textContent = '通行碼太短，請至少 6 個字。'; return; }
+  var salt = crypto.getRandomValues(new Uint8Array(16)), enc = new TextEncoder();
+  var key = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']);
+  var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: 150000 }, key, 256);
+  var hex = function (a) { return Array.prototype.map.call(new Uint8Array(a), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); };
+  out.textContent = "    salt: '" + hex(salt) + "',\n    hash: '" + hex(bits) + "'";
+});
+</script>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>省電偵探事務所｜力行國小 × 永續教科書</title>
+<meta name="description" content="力行國小 40 週年校慶・永續教科書舒適節能行動：省電偵探事務所（低、中、高年級偵探社）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+  省電偵探事務所（v2）：五大案件節能遊戲
+  內容依據：永續教科書《舒適體感的聰明用電訣竅》國小教案（台灣三菱電機股份有限公司），文中簡稱「教案」。
+  電價依據：台灣電力公司「各類電價表及計算範例」114 年 10 月 1 日起實施版；經濟部 115 年第 1、2 次電價費率審議會決議不調整。
+  排碳係數：經濟部能源署 115/06/02 公布 114 年度「民生住宅電力排碳係數」0.471 公斤 CO2e/度。
+  獎勵等級：對應力行國小 115 學年度榮譽制度（新星卡、超星卡、力行之星、榮譽狀）與 2R3C 核心價值。
+  單一視覺世界的遊戲畫面，固定 960×540 舞台等比縮放；不跟隨深淺色主題。
+  v3（115/11/20）：現代光澤風格（Inter＋Noto Sans TC、1px 半透明邊框、玻璃面板、懸停動畫、Lucide 線條圖示），低年級標題保留粉圓體；新增「宣導模式」（老師投影帶全班，每個年級 40 分鐘）。
+-->
+<div id="app"><div id="stage">
+  <div class="screen" id="screen"></div>
+  <div id="toast"></div>
+  <div class="ov" id="modal"><div class="panel" id="modalPanel"></div></div>
+  <div class="billwrap" id="billwrap"><div class="slot-top"></div><div class="bill" id="bill"></div><div class="bill-actions" id="billActions"></div></div>
+  <div class="lbx" id="lightbox"></div>
+  <div class="exp" id="export"></div>
+</div></div>
+<div id="rotate"><div class="phone">📱</div><p>把手機轉成橫的，<br>畫面會更大、更好玩！</p><button id="rotateFS" type="button" class="fs"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>全螢幕＋橫向</button><button id="rotateSkip" type="button">我想直接玩</button></div>
+<script src="config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
